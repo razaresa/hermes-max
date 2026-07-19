@@ -1,0 +1,70 @@
+manifest_version: 1
+name: max-platform
+label: MAX
+kind: platform
+version: 1.1.0
+description: >
+  Update-safe MAX messenger gateway adapter for Hermes Agent. Uses MAX Bot
+  API v2, keeps its state and Russian trust chain inside the user plugin,
+  supports polling and webhook transports, Markdown, media, typing, message
+  edits, allowlists, cron delivery, outbound send_message routing, and native
+  callback buttons for approvals, confirmations, and clarification prompts.
+author: razaresa
+requires_env:
+  - name: MAX_BOT_TOKEN
+    description: "MAX bot token from the verified MAX partner profile"
+    prompt: "MAX bot token"
+    secret: true
+optional_env:
+  - name: MAX_ALLOWED_USERS
+    description: "Comma-separated MAX user IDs allowed to use Hermes"
+    prompt: "Allowed MAX user IDs"
+    secret: false
+  - name: MAX_ALLOW_ALL_USERS
+    description: "Allow all MAX users (not recommended)"
+    prompt: "Allow all MAX users?"
+    secret: false
+  - name: MAX_HOME_CHANNEL
+    description: "Default MAX chat ID for cron and notifications"
+    prompt: "MAX home chat ID"
+    secret: false
+  - name: MAX_HOME_CHANNEL_NAME
+    description: "Display name for the MAX home chat"
+    prompt: "MAX home chat name"
+    secret: false
+  - name: MAX_TRANSPORT
+    description: "Inbound transport: polling (default) or webhook"
+    prompt: "MAX transport"
+    secret: false
+  - name: MAX_REQUIRE_MENTION
+    description: "Require @bot mention or a reply in group chats (default: true)"
+    prompt: "Require mention in groups?"
+    secret: false
+  - name: MAX_BACKLOG_MODE
+    description: "First-start polling backlog policy: process (default) or skip"
+    prompt: "MAX backlog policy"
+    secret: false
+  - name: MAX_WEBHOOK_URL
+    description: "Public HTTPS webhook URL when MAX_TRANSPORT=webhook"
+    prompt: "MAX public webhook URL"
+    password: false
+  - name: MAX_WEBHOOK_SECRET
+    description: "Webhook secret, 5-256 letters, digits, or hyphens"
+    prompt: "MAX webhook secret"
+    secret: true
+  - name: MAX_WEBHOOK_HOST
+    description: "Local webhook bind host (default: 127.0.0.1)"
+    prompt: "MAX webhook bind host"
+    secret: false
+  - name: MAX_WEBHOOK_PORT
+    description: "Local webhook bind port (default: 8650)"
+    prompt: "MAX webhook bind port"
+    secret: false
+  - name: MAX_API_BASE_URL
+    description: "MAX API base URL (default: https://platform-api2.max.ru)"
+    prompt: "MAX API base URL"
+    secret: false
+  - name: MAX_INBOUND_MAX_MB
+    description: "Maximum inbound attachment size cached by Hermes (default: 25 MB)"
+    prompt: "MAX inbound attachment limit"
+    secret: false
